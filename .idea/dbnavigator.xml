@@ -31,9 +31,7 @@
     <last-used-providers />
   </component>
   <component name="DBNavigator.Project.DatabaseFileManager">
-    <open-files>
-      <object connection-id="2816481e-112b-4698-ac39-d878bf601f9d" object-ref="schemas/sudoku/tables/history" />
-    </open-files>
+    <open-files />
   </component>
   <component name="DBNavigator.Project.DatabaseSessionManager">
     <connection id="2816481e-112b-4698-ac39-d878bf601f9d" />
