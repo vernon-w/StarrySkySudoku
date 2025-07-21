@@ -52,7 +52,7 @@ public class PlayMusic {
         mMusicMap = new HashMap<>();
         mMusicID = new HashMap<>();
         mMusicStream = new HashMap<>();
-
+        /*资源映射表*/
         mMusicMap.put(Music.BUTTONTAP, R.raw.button_tap);
         mMusicMap.put(Music.WRONG, R.raw.wrong_placement);
         mMusicMap.put(Music.DIALOGSHOW, R.raw.popup_appear);
@@ -104,12 +104,22 @@ public class PlayMusic {
     }
 
     private Integer playSound(Music music) {
-        return mSoundPool.play(mMusicID.get(music), 1f, 1f, 1, 0, 1f);
+        Integer soundId = mMusicID.get(music);
+        if (soundId != null) {
+            return mSoundPool.play(soundId, 1f, 1f, 1, 0, 1f);
+        }
+        Log.w(TAG, "Sound ID for " + music + " is null, cannot play sound.");
+        return null;
     }
 
     private Integer playSound(Music music, float leftVolume, float rightVolume,
                               int priority, int loop, float rate) {
-        return mSoundPool.play(mMusicID.get(music), leftVolume, rightVolume, priority, loop, rate);
+        Integer soundId=mMusicID.get(music);
+        if(soundId!=null) {
+            return mSoundPool.play(soundId, leftVolume, rightVolume, priority, loop, rate);
+        }
+        Log.w(TAG, "Sound ID for " + music + " is null, cannot play sound.");
+        return null;
     }
 
     private boolean isOpened(String type) {

@@ -25,7 +25,7 @@ public class ProblemDao {
                         break;
                     }
                     ProblemData problemData = new ProblemData();
-                    mProblemData[i][j] = problemData;
+                    mProblemData[i][j] = problemData;//? problemData=mProblemData[i][j]
                     problemData.row = String.valueOf(i);//? i+1
                     problemData.col = String.valueOf(j);//? j+1
                     problemData.value = cursor.getString(cursor.getColumnIndex("value"));
