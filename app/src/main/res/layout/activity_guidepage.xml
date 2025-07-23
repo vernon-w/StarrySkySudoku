@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="35dp"
         android:gravity="center"
-        android:text="星星 - "
+        android:text="@string/star"
         android:textColor="#FBFBFB"
         android:textSize="20sp"
         android:textStyle="bold"
@@ -37,7 +37,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.18"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toStartOf="@id/textview70"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.04"
         />
@@ -325,10 +325,10 @@
 
         <TextView
             android:id="@+id/guide_text_1_1"
-            android:layout_width="100dp"
+            android:layout_width="110dp"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="欢迎！"
+            android:text="@string/guide_1_1"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -342,7 +342,7 @@
             android:layout_width="250dp"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="要解开一个数独谜题，请在盘上填满数字。"
+            android:text="@string/guide_1_2"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -367,7 +367,7 @@
             android:id="@+id/textview23"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
-            android:text="一个数字只能在每行、每列和每个小方块中出现一次。"
+            android:text="@string/guide_2"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -393,7 +393,7 @@
             android:layout_width="200dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
-            android:text="要输入一个数字。先点按一个空格。"
+            android:text="@string/guide_3"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -419,7 +419,7 @@
             android:id="@+id/textview76"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="然后点击要输入的数字。"
+            android:text="@string/guide_4"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -445,7 +445,7 @@
             android:id="@+id/textview77"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="注意时间限制！"
+            android:text="@string/guide_5"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -473,7 +473,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:gravity="center"
-            android:text="这是星空数独的基本规则，祝您好运！"
+            android:text="@string/guide_6"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -482,5 +482,18 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.8"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/guide_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/tap"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.925"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">STARRY SKY SUDOKU</string>
     <string name="tap">Tap anywhere to continue</string>
-    <string name="guide_1_1">WelCome!</string>
-    <string name="guide_1_2">To solve a Sudoku puzzle,fill the borad with numbers.</string>
+    <string name="guide_1_1">Welcome!</string>
+    <string name="guide_1_2">To solve a Sudoku puzzle,fill the board with numbers.</string>
     <string name="guide_2">A number can appear only ONCE in each ROW、COLUMN &amp; BLOCK.</string>
     <string name="guide_3">To enter a number,tap on an EMPTY cell,</string>
     <string name="guide_4">then tap on the appropriate number.</string>
@@ -14,7 +14,7 @@
     <string name="nextlevel">More Levels</string>
     <string name="coming">Coming Soon...</string>
 
-    <string name="times">ClearTimes：</string>
+    <string name="times">PassTimes：</string>
     <string name="start">PLAY</string>
 
     <string name="pressagain">Press Again To Exit</string>
