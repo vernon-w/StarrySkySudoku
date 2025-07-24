@@ -1,6 +1,221 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="650dp"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/line_0"
+        android:layout_width="105dp"
+        android:layout_height="103dp"
+        android:layout_marginTop="596dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.738"
+        app:srcCompat="@drawable/ic_map_line_left_off"/>
+
+    <ImageView
+        android:id="@+id/line_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.254"
+        app:layout_constraintVertical_bias="0.804"
+        app:srcCompat="@drawable/ic_map_line_left_off"/>
+
+    <ImageView
+        android:id="@+id/line_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="159dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.527"
+        app:layout_constraintVertical_bias="0.52"
+        app:srcCompat="@drawable/ic_map_line_right_off"/>
+
+    <ImageView
+        android:id="@+id/line_3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="150dp"
+        android:layout_marginBottom="300dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.484"
+        app:srcCompat="@drawable/ic_map_line_right_off"/>
+
+    <ImageView
+        android:id="@+id/line_4"
+        android:layout_width="105dp"
+        android:layout_height="103dp"
+        android:layout_marginBottom="100dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.738"
+        app:layout_constraintVertical_bias="0.65"
+        app:srcCompat="@drawable/ic_map_line_left_off"/>
+
+    <ImageView
+        android:id="@+id/light_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.487"
+        app:layout_constraintVertical_bias="0.945"
+        app:srcCompat="@drawable/ic_map_star_small_light"/>
+
+    <ImageView
+        android:id="@+id/light_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintVertical_bias="0.648"
+        app:srcCompat="@drawable/ic_map_star_small_light"/>
+
+    <ImageView
+        android:id="@+id/light_3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.487"
+        app:layout_constraintVertical_bias="0.359"
+        app:srcCompat="@drawable/ic_map_star_small_light"/>
+
+    <ImageView
+        android:id="@+id/light_4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintVertical_bias="0.036"
+        app:srcCompat="@drawable/ic_map_star_small_light"/>
+
+    <ImageView
+        android:id="@+id/star_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#F9D92F"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.487"
+        app:layout_constraintVertical_bias="0.946"
+        app:srcCompat="@drawable/ic_map_star_small_off"/>
+
+    <ImageView
+        android:id="@+id/star_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintVertical_bias="0.648"
+        app:srcCompat="@drawable/ic_map_star_small_off"/>
+
+    <ImageView
+        android:id="@+id/star_3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.487"
+        app:layout_constraintVertical_bias="0.359"
+        app:srcCompat="@drawable/ic_map_star_small_off"/>
+
+    <ImageView
+        android:id="@+id/star_4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="480dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintVertical_bias="0.495"
+        app:srcCompat="@drawable/ic_map_star_small_off"/>
+
+    <TextView
+        android:id="@+id/num_1"
+        android:layout_width="30dp"
+        android:layout_height="25dp"
+        android:gravity="center"
+        android:hint="00"
+        android:textColor="#E7E8E9"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/star_1"
+        app:layout_constraintStart_toStartOf="@id/star_1"
+        app:layout_constraintTop_toTopOf="@id/star_1"/>
+
+    <TextView
+        android:id="@+id/num_2"
+        android:layout_width="30dp"
+        android:layout_height="25dp"
+        android:gravity="center"
+        android:hint="00"
+        android:textColor="#E7E8E9"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/star_2"
+        app:layout_constraintStart_toStartOf="@id/star_2"
+        app:layout_constraintTop_toTopOf="@id/star_2"/>
+
+    <TextView
+        android:id="@+id/num_3"
+        android:layout_width="30dp"
+        android:layout_height="25dp"
+        android:gravity="center"
+        android:hint="00"
+        android:textColor="#E7E8E9"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/star_3"
+        app:layout_constraintStart_toStartOf="@id/star_3"
+        app:layout_constraintTop_toTopOf="@id/star_3"/>
+
+    <TextView
+        android:id="@+id/num_4"
+        android:layout_width="30dp"
+        android:layout_height="25dp"
+        android:gravity="center"
+        android:hint="00"
+        android:textColor="#E7E8E9"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/star_4"
+        app:layout_constraintStart_toStartOf="@id/star_4"
+        app:layout_constraintTop_toTopOf="@id/star_4"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

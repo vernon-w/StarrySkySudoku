@@ -13,6 +13,18 @@
         android:theme="@style/Theme.StarrySkySudoku"
         tools:targetApi="31">
         <activity
+            android:name=".pages.HowToPlayPage"
+            android:exported="false" />
+        <activity
+            android:name=".pages.PlayPage"
+            android:exported="false" />
+        <activity
+            android:name=".pages.MapPage"
+            android:exported="false" />
+        <activity
+            android:name=".pages.GuidePage"
+            android:exported="false" />
+        <activity
             android:name=".pages.SplashPage"
             android:exported="true">
             <intent-filter>
