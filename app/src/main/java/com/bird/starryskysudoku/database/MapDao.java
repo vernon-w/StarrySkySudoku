@@ -27,7 +27,7 @@ public class MapDao {
                     }
                     MapData mapData = new MapData();
                     mapData.passNum = cursor.getString(cursor.getColumnIndex("pass_num"));
-                    mapData.passTime = cursor.getString(cursor.getColumnIndex("play_time"));
+                    mapData.passTimes = cursor.getString(cursor.getColumnIndex("play_time"));
                     mapData.passStatus = cursor.getString(cursor.getColumnIndex("status"));
                     bundle[j] = mapData;
                 }
