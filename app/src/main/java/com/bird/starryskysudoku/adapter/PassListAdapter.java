@@ -139,7 +139,7 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
         /*倒着排*/
         MapData[] item = mPassList.get(mPassList.size() - position);
         for (int i = 0; i < 4; i++) {
-            int lastOne = i;
+            final int I = i;
             holder.mNums[i].setText(item[i].passNum);
             holder.mStatus[i] = item[i].passStatus;
             holder.mLights[i].setVisibility(View.GONE);
@@ -152,15 +152,15 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                         @Override
                         public void run() {
                             PlayMusic.getInstance().playMapLightStar();
-                            holder.mStars[lastOne].setScaleX(0f);
-                            holder.mStars[lastOne].setScaleY(0f);
-                            ObjectAnimator scale2 = ObjectAnimator.ofFloat(holder.mStars[lastOne],
+                            holder.mStars[I].setScaleX(0f);
+                            holder.mStars[I].setScaleY(0f);
+                            ObjectAnimator scale2 = ObjectAnimator.ofFloat(holder.mStars[I],
                                     "scaleY", 0f, 1.2f, 1f).setDuration(400);
                             scale2.start();
-                            ObjectAnimator scale1 = ObjectAnimator.ofFloat(holder.mStars[lastOne],
+                            ObjectAnimator scale1 = ObjectAnimator.ofFloat(holder.mStars[I],
                                     "scaleX", 0f, 1.2f, 1f).setDuration(400);
                             scale1.start();
-                            ObjectAnimator light = ObjectAnimator.ofFloat(holder.mStars[lastOne],
+                            ObjectAnimator light = ObjectAnimator.ofFloat(holder.mStars[I],
                                     "alpha", 0f, 1f).setDuration(400);
                             light.start();
                         }
@@ -171,8 +171,8 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                     public void onClick(View v) {
                         PlayMusic.getInstance().playDialogShow();
                         mPassStarView.setImageResource(R.drawable.ic_pop_star);
-                        mPassNumView.setText(holder.mNums[lastOne].getText());
-                        mPassTimesView.setText(item[lastOne].passTimes);
+                        mPassNumView.setText(holder.mNums[I].getText());
+                        mPassTimesView.setText(item[I].passTimes);
                         MyDialogManager.getInstance().show(mDialog);
                     }
                 });
@@ -196,8 +196,8 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                     public void onClick(View v) {
                         PlayMusic.getInstance().playDialogShow();
                         mPassStarView.setImageResource(R.drawable.ic_pop_star_bg);
-                        mPassNumView.setText(holder.mNums[lastOne].getText());
-                        mPassTimesView.setText(item[lastOne].passTimes);
+                        mPassNumView.setText(holder.mNums[I].getText());
+                        mPassTimesView.setText(item[I].passTimes);
                         MyDialogManager.getInstance().show(mDialog);
                     }
                 });
