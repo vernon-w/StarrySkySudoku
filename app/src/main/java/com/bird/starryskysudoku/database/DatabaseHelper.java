@@ -25,7 +25,7 @@ public class DatabaseHelper {
         InputStream inputStream=null;
         OutputStream outputStream=null;
 
-        File dir = new File("data/data" +
+        File dir = new File("data/data/" +
                 mContext.getPackageName() + "/databases");
         if (!dir.exists() || !dir.isDirectory()) {
              /*检查目录创建是否成功*/

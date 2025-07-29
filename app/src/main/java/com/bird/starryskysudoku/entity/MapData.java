@@ -7,5 +7,4 @@ public class MapData {
     public String passTimes;
     /*关卡通过状态*/
     public String passStatus;
-    public String remainingTime;
 }

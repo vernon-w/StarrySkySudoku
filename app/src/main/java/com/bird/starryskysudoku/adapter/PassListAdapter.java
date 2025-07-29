@@ -26,7 +26,7 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
     private List<MapData[]> mPassList;
     private int mMaxNum = 8;
     private int mPosition;
-    private int mLight;
+    private int mLightStar;
     private Context mContext;
     private MyDialog mDialog;
     private TextView mPassNumView;
@@ -75,9 +75,9 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
         mOpenPlayPage = openPlayPage;
     }
 
-    public PassListAdapter(List<MapData[]> passList, int light) {
+    public PassListAdapter(List<MapData[]> passList, int lightStar) {
         mPassList = passList;
-        mLight = light;
+        mLightStar = lightStar;
     }
 
     @NonNull
@@ -147,7 +147,7 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                 holder.mNums[i].setTextColor(mContext.getResources().getColor(R.color.map_pass));
                 holder.mStars[i].setImageResource(R.drawable.ic_map_star_small_on);
 
-                if (item[i].passNum.equals(String.valueOf(mLight))) {
+                if (item[i].passNum.equals(String.valueOf(mLightStar))) {
                     new Handler().postDelayed(new Runnable() {
                         @Override
                         public void run() {
