@@ -62,7 +62,7 @@ public class SplashPage extends AppCompatActivity {
         }
         /*闪屏动画，初始化动画：透明度从0到1（淡入），缩放从0.8到1（放大）*/
         ObjectAnimator alphaAnim = ObjectAnimator.ofFloat(mSplashPageLayout,
-                "alpha", 0f, 1f);
+                "alpha", 0.5f, 1f);
         /*ObjectAnimator scaleXAnim = ObjectAnimator.ofFloat(mSplashPageLayout,
                 "scaleX", 0.8f, 1f);
         ObjectAnimator scaleYAnim = ObjectAnimator.ofFloat(mSplashPageLayout,
@@ -72,7 +72,7 @@ public class SplashPage extends AppCompatActivity {
         /*scaleXAnim.setDuration(150);
         scaleYAnim.setDuration(150);*/
 
-        alphaAnim.setRepeatCount(5);
+        alphaAnim.setRepeatCount(6);
         /*scaleXAnim.setRepeatCount(5);
         scaleYAnim.setRepeatCount(5);*/
 
@@ -106,7 +106,7 @@ public class SplashPage extends AppCompatActivity {
                     overridePendingTransition(R.anim.playpage_show,R.anim.playpage_hide);
                 }
             }
-        },1500);
+        },2000);
     }
 
     @Override
