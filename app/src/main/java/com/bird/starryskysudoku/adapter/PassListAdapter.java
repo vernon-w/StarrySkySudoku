@@ -143,7 +143,7 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
             holder.mNums[i].setText(item[i].passNum);
             holder.mStatus[i] = item[i].passStatus;
             holder.mLights[i].setVisibility(View.GONE);
-            if (item[i].passStatus.equals("已通关") && item[i].passStatus != null) {
+            if (item[i].passStatus != null && item[i].passStatus.equals("已通关")) {
                 holder.mNums[i].setTextColor(mContext.getResources().getColor(R.color.map_pass));
                 holder.mStars[i].setImageResource(R.drawable.ic_map_star_small_on);
 
@@ -183,7 +183,7 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                 if (i == 3) {
                     holder.mLines[4].setImageResource(R.drawable.ic_map_line_left_on);
                 }
-            } else if (item[i].passStatus.equals("待通关") && item[i].passStatus != null) {
+            } else if (item[i].passStatus != null && item[i].passStatus.equals("待通关")) {
                 holder.mLights[i].setVisibility(View.VISIBLE);
                 ObjectAnimator animator = ObjectAnimator.ofFloat(holder.mLights[i],
                         "alpha", 0.1f, 1f).setDuration(1500);
@@ -226,8 +226,8 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
     public int getPosition() {
         for (int i = 0; i < mPassList.size(); i++) {
             for (int j = 0; j < 4; j++) {
-                if (mPassList.get(i)[j].passStatus.equals("待通关") &&
-                        mPassList.get(i)[j].passStatus!= null) {
+                if (mPassList.get(i)[j].passStatus!= null &&
+                        mPassList.get(i)[j].passStatus.equals("待通关") ) {
                     mPosition = mPassList.size() - i;
                 }
             }

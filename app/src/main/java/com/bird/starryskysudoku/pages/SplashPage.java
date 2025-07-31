@@ -1,5 +1,8 @@
 package com.bird.starryskysudoku.pages;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
@@ -57,6 +60,30 @@ public class SplashPage extends AppCompatActivity {
             resources.updateConfiguration(configuration, resources.getDisplayMetrics());
             mSplashPageLayout.setBackgroundResource(R.drawable.sudoku_default_eg);
         }
+        /*闪屏动画，初始化动画：透明度从0到1（淡入），缩放从0.8到1（放大）*/
+        ObjectAnimator alphaAnim = ObjectAnimator.ofFloat(mSplashPageLayout,
+                "alpha", 0f, 1f);
+        /*ObjectAnimator scaleXAnim = ObjectAnimator.ofFloat(mSplashPageLayout,
+                "scaleX", 0.8f, 1f);
+        ObjectAnimator scaleYAnim = ObjectAnimator.ofFloat(mSplashPageLayout,
+                "scaleY", 0.8f, 1f);*/
+
+        alphaAnim.setDuration(150);
+        /*scaleXAnim.setDuration(150);
+        scaleYAnim.setDuration(150);*/
+
+        alphaAnim.setRepeatCount(5);
+        /*scaleXAnim.setRepeatCount(5);
+        scaleYAnim.setRepeatCount(5);*/
+
+        alphaAnim.setRepeatMode(ValueAnimator.REVERSE);
+        alphaAnim.start();
+        /*scaleXAnim.setRepeatMode(ValueAnimator.REVERSE);
+        scaleYAnim.setRepeatMode(ValueAnimator.REVERSE);*/
+
+        /*AnimatorSet animSet = new AnimatorSet();
+        animSet.playTogether(alphaAnim);
+        animSet.start();*/
 
         PlayMusic.getInstance().initPlayMusic(getApplication());
         DatabaseHelper databaseHelper = new DatabaseHelper(this);

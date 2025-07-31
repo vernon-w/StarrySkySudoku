@@ -285,8 +285,8 @@ public class BroadView extends AppCompatImageView {
             float y = mEvent.getY();
             for (int i = 0; i < 9; i++) {
                 for (int j = 0; j < 9; j++) {
-                    if (x>(28+(mWidth*j)) && x<(28+(mWidth*(j+1)))) {
-                        if (y>(28+(mWidth*i)) && y<(28+(mWidth*(i+1)))) {
+                    if (x > (28 + (mWidth * j)) && x < (28 + (mWidth * (j + 1)))) {
+                        if (y > (28 + (mWidth * i)) && y < (28 + (mWidth * (i + 1)))) {
                             mRow = i;
                             mCol = j;
                             mBigBlock = getBigBlock(i, j);

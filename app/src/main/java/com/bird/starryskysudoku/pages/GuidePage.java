@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.animation.AnimationUtils;
@@ -85,9 +86,12 @@ public class GuidePage extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     PlayMusic.getInstance().playButtonTap();
+                    /*Log.d("aaa"," I:"+I);*/
                     mGuides[I].setVisibility(View.GONE);
                     if (I == 4) {
-                        mGuides[I].setVisibility(View.VISIBLE);
+                        //mGuides[I].setVisibility(View.VISIBLE);
+                        mFinalGuide.setVisibility(View.VISIBLE);
+
                     } else {
                         mGuides[I + 1].setVisibility(View.VISIBLE);
                     }
