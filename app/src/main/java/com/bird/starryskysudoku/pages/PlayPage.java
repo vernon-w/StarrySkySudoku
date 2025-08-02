@@ -276,11 +276,11 @@ public class PlayPage extends AppCompatActivity {
                 }
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
-                        mTag.animate().scaleX(0.8f).scaleY(0.8f).setDuration(50).start();
+                        mTag.animate().scaleX(0.8f).scaleY(0.8f).setDuration(100).start();
                         break;
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
-                        mTag.animate().scaleX(1f).scaleY(1f).setDuration(50).start();
+                        mTag.animate().scaleX(1f).scaleY(1f).setDuration(100).start();
                         break;
                 }
                 return false;
@@ -336,12 +336,12 @@ public class PlayPage extends AppCompatActivity {
                     switch (event.getAction()) {
                         case MotionEvent.ACTION_DOWN:
                             mNumbers[I].animate().scaleX(0.8f).scaleY(0.8f).
-                                    setDuration(50).start();
+                                    setDuration(100).start();
                             break;
                         case MotionEvent.ACTION_UP:
                         case MotionEvent.ACTION_CANCEL:
                             mNumbers[I].animate().scaleX(1f).scaleY(1f).
-                                    setDuration(50).start();
+                                    setDuration(100).start();
                             break;
                     }
                     return false;
@@ -526,12 +526,12 @@ public class PlayPage extends AppCompatActivity {
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
                         mRevoke.animate().scaleX(0.8f).scaleY(0.8f).
-                                setDuration(50).start();
+                                setDuration(100).start();
                         break;
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
                         mRevoke.animate().scaleX(1.0f).scaleY(1.0f).
-                                setDuration(50).start();
+                                setDuration(100).start();
                         break;
                 }
                 return false;

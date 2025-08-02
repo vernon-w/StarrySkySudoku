@@ -17,7 +17,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintHorizontal_bias="0.04"
-        app:layout_constraintVertical_bias="0.04000002">
+        app:layout_constraintVertical_bias="0.09000002">
 
         <TextView
             android:id="@+id/textview25"
@@ -49,20 +49,20 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintHorizontal_bias="0.957"
-        app:layout_constraintVertical_bias="0.040"
+        app:layout_constraintVertical_bias="0.090"
         app:srcCompat="@drawable/ic_play_pause"/>
 
     <com.bird.starryskysudoku.view.BroadView
         android:id="@+id/play_broad"
-        android:layout_width="375dp"
-        android:layout_height="375dp"
+        android:layout_width="370dp"
+        android:layout_height="370dp"
         android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.25"
-        app:srcCompat="@drawable/ic_play_grid_bg"/>
+        app:layout_constraintVertical_bias="0.38"
+        />
 
     <LinearLayout
         android:id="@+id/linearlayout2"
@@ -73,7 +73,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/play_broad"
-        app:layout_constraintVertical_bias="0.29000002">
+        app:layout_constraintVertical_bias="0.37000002">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -94,7 +94,7 @@
                 android:gravity="center"
                 android:text="1"
                 android:textColor="#020A13"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -111,7 +111,7 @@
                 android:gravity="center"
                 android:text="2"
                 android:textColor="#020A13"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -128,7 +128,7 @@
                 android:gravity="center"
                 android:text="3"
                 android:textColor="#020A13"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -145,7 +145,7 @@
                 android:gravity="center"
                 android:text="4"
                 android:textColor="#020A13"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -162,7 +162,7 @@
                 android:gravity="center"
                 android:text="5"
                 android:textColor="#020A13"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -188,7 +188,7 @@
         <TextView
             android:id="@+id/textview61"
             android:layout_width="match_parent"
-            android:layout_height="10dp" />
+            android:layout_height="1dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -209,7 +209,7 @@
                 android:gravity="center"
                 android:text="6"
                 android:textColor="#020A13"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -226,7 +226,7 @@
                 android:gravity="center"
                 android:text="7"
                 android:textColor="#020A13"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -243,7 +243,7 @@
                 android:gravity="center"
                 android:text="8"
                 android:textColor="#020A13"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -260,7 +260,7 @@
                 android:gravity="center"
                 android:text="9"
                 android:textColor="#020A13"
-                android:textSize="20sp"
+                android:textSize="23sp"
                 android:textStyle="bold"/>
 
             <TextView
@@ -290,12 +290,12 @@
         android:id="@+id/linearlayout"
         android:layout_width="100dp"
         android:layout_height="20dp"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="65dp"
         android:orientation="horizontal"
         app:layout_constraintEnd_toStartOf="@id/play_pause"
         app:layout_constraintStart_toEndOf="@id/linearlayout3"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.83">
+        app:layout_constraintHorizontal_bias="0.73">
 
         <TextView
             android:id="@+id/play_time_min"
@@ -305,7 +305,7 @@
             android:gravity="right"
             android:hint="00"
             android:textColor="#FFFFFF"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:textStyle="bold"/>
 
         <TextView
@@ -314,7 +314,7 @@
             android:layout_height="wrap_content"
             android:text=":"
             android:textColor="#FFFFFF"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:textStyle="bold"/>
 
         <TextView
@@ -325,7 +325,7 @@
             android:gravity="left"
             android:hint="00"
             android:textColor="#FFFFFF"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:textStyle="bold"/>
     </LinearLayout>
 
@@ -340,6 +340,6 @@
         app:layout_constraintEnd_toStartOf="@id/play_pause"
         app:layout_constraintStart_toEndOf="@id/linearlayout3"
         app:layout_constraintTop_toBottomOf="@id/linearlayout"
-        app:layout_constraintHorizontal_bias="0.83"/>
+        app:layout_constraintHorizontal_bias="0.73"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

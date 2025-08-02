@@ -59,7 +59,7 @@
             android:layout_height="92dp"
             android:background="@drawable/ic_pop_btn_black"
             android:gravity="center|fill_vertical"
-            android:text="@string/how"
+            android:text="@string/How"
             android:textColor="#F3F2F2"
             android:textSize="24sp"
             android:textStyle="bold"/>

@@ -3,7 +3,7 @@
     android:startOffset="6000">
     <translate
         android:fromXDelta="0"
-        android:toXDelta="-1000"
+        android:toXDelta="-1300"
         android:fromYDelta="0"
         android:toYDelta="550"
         android:duration="1200"
@@ -16,8 +16,8 @@
     <alpha
         android:fromAlpha="1.0"
         android:toAlpha="0.0"
-        android:duration="1000"
+        android:duration="200"
         android:repeatCount="-1"
-        android:startOffset="200"/>
+        android:startOffset="800"/>
 
 </set>

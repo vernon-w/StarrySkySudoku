@@ -20,14 +20,15 @@
     <string name="pressagain">Press Again To Exit</string>
 
     <string name="setting">SETTINGS</string>
-    <string name="how">HOW TO PLAY</string>
+    <string name="how">How to play</string>
+    <string name="How">HOW TO PLAY</string>
     <string name="language">LANGUAGE：EN</string>
 
     <string name="how_1">Sudoku is a game played on a square grid.</string>
     <string name="row">ROW</string>
     <string name="col">COL</string>
     <string name="blcok">BLOCK</string>
-    <string name="how_2">The sudoku Grid is dividied into 9 Rows,9 Columns and 9 Blcoks</string>
+    <string name="how_2">The sudoku Grid is divided into 9 Rows,9 Columns and 9 Blocks</string>
     <string name="how_3">Each Row ,Column and Block must contain number 1 to 9 without repetition.</string>
 
     <string name="rightrow">Correct Row</string>

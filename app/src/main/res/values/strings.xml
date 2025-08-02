@@ -21,6 +21,7 @@
 
     <string name="setting">设置</string>
     <string name="how">玩法说明</string>
+    <string name="How">玩法说明</string>
     <string name="language">语言：中文</string>
 
     <string name="how_1">数独是一种宫格填字游戏。</string>

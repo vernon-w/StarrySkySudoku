@@ -8,6 +8,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.widget.ImageView;
@@ -173,11 +174,11 @@ public class BroadView extends AppCompatImageView {
         }
     }
 
-    @Override
+    /*@Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
         super.dispatchDraw(canvas);
         Paint tag = new Paint();
-        tag.setTextSize(20);
+        tag.setTextSize(30);
         tag.setColor(Color.GRAY);
         tag.setAntiAlias(true);
         for (int i = 0; i < 9; i++) {
@@ -191,8 +192,50 @@ public class BroadView extends AppCompatImageView {
                         for (int n = 0; n < 3; n++) {
                             if (!mTagData[i][j].tags[position].equals("0")) {
                                 canvas.drawText(mTagData[i][j].tags[position],
-                                        (float) (x + (mWidth / 3) * (n + 0.3)),
-                                        (float) (y + (mHeight / 3) * (m + 0.6)), tag);
+                                        (float) (x + (mWidth / 3) * (n + 0.32)),
+                                        (float) (y + (mHeight / 3) * (m + 0.7)), tag);
+                            }
+                            position++;
+                        }
+                    }
+                }
+            }
+        }
+    }*/
+
+    @Override
+    protected void dispatchDraw(@NonNull Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Paint tag = new Paint();
+        tag.setTextSize(33);
+        tag.setColor(Color.GRAY);
+        tag.setTypeface(Typeface.DEFAULT_BOLD);
+        tag.setAntiAlias(true);
+        tag.setTextAlign(Paint.Align.CENTER); // 水平居中对齐（关键）
+        float subWidth = mWidth / 3;  // 3x3子网格的单个子区域宽度
+        float subHeight = mHeight / 3; // 3x3子网格的单个子区域高度
+
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                if (mData[i][j].value.equals("0")) {
+                    // 当前格子左上角坐标（x=列起始，y=行起始）
+                    float cellLeft = 28 + mWidth * j;
+                    float cellTop = 28 + mWidth * i;
+                    int position = 0;
+
+                    // 遍历3x3子网格（m=行索引，n=列索引）
+                    for (int m = 0; m < 3; m++) {
+                        for (int n = 0; n < 3; n++) {
+                            if (!mTagData[i][j].tags[position].equals("0")) {
+                                // 计算当前子区域的中心坐标
+                                float subCenterX = cellLeft + n * subWidth + subWidth / 2; // 子区域中心X
+                                float subCenterY = cellTop + m * subHeight + subHeight / 2; // 子区域中心Y
+
+                                // 计算文字基线（垂直居中补偿）
+                                float baseline = subCenterY - (tag.ascent() + tag.descent()) / 2;
+
+                                // 绘制居中文字（水平居中通过setTextAlign实现，垂直居中通过baseline）
+                                canvas.drawText(mTagData[i][j].tags[position], subCenterX, baseline, tag);
                             }
                             position++;
                         }
@@ -202,14 +245,15 @@ public class BroadView extends AppCompatImageView {
         }
     }
 
-    @Override
+/*    @Override
     public void onDrawForeground(@NonNull Canvas canvas) {
         super.onDrawForeground(canvas);
         Paint number = new Paint();
         number.setAntiAlias(true);
         number.setColor(Color.BLACK);
         if (!mHasDone) {
-            number.setTextSize(48);
+            number.setTextSize(78);
+            number.setTypeface(Typeface.DEFAULT_BOLD);
             for (int i = 0; i < 9; i++) {
                 for (int j = 0; j < 9; j++) {
                     if (mData[i][j].value != null && !mData[i][j].value.equals("0")) {
@@ -239,7 +283,71 @@ public class BroadView extends AppCompatImageView {
                     }
                 }
             }
+        }*/
+
+    @Override
+    public void onDrawForeground(@NonNull Canvas canvas) {
+        super.onDrawForeground(canvas);
+        Paint number = new Paint();
+        number.setAntiAlias(true);
+        number.setColor(Color.BLACK);
+        number.setTextAlign(Paint.Align.CENTER); // 水平居中对齐（核心设置）
+
+        if (!mHasDone) {
+            number.setTextSize(80);
+            number.setTypeface(Typeface.DEFAULT_BOLD);
+            for (int i = 0; i < 9; i++) {
+                for (int j = 0; j < 9; j++) {
+                    if (mData[i][j].value != null && !mData[i][j].value.equals("0")) {
+                        // 计算格子左上角坐标
+                        float cellLeft = 28 + mWidth * j;  // 格子左边界（与onDraw中rect一致）
+                        float cellTop = 28 + mWidth * i;   // 格子上边界
+                        // 计算格子中心坐标
+                        float centerX = cellLeft + mWidth / 2;  // 水平中心
+                        float centerY = cellTop + mWidth / 2;   // 垂直中心（格子为正方形）
+                        // 计算文字基线（垂直居中补偿）
+                        float baseline = centerY - (number.ascent() + number.descent()) / 2;
+
+                        // 绘制居中文字（x=中心X，y=基线）
+                        canvas.drawText(mData[i][j].value, centerX, baseline, number);
+                    }
+                }
+            }
+        } else {
+            number.setTextSize(mTextSize);
+            for (int i = 0; i < 9; i++) {
+                for (int j = 0; j < 9; j++) {
+                    if (i == mLine) {
+                        number.setColor(Color.BLACK);
+                        number.setTextSize(mTextSize);
+                        number.setAlpha(mTextAlpha);
+
+                        // 计算格子中心和基线（与普通状态逻辑一致）
+                        float cellLeft = 28 + mWidth * j;
+                        float cellTop = 28 + mWidth * i;
+                        float centerX = cellLeft + mWidth / 2;
+                        float centerY = cellTop + mWidth / 2;
+                        float baseline = centerY - (number.ascent() + number.descent()) / 2;
+
+                        canvas.drawText(mData[i][j].value, centerX, baseline, number);
+                    } else {
+                        number.setColor(Color.BLACK);
+                        number.setTextSize(48);
+                        number.setAlpha(255);
+
+                        // 计算格子中心和基线（与普通状态逻辑一致）
+                        float cellLeft = 28 + mWidth * j;
+                        float cellTop = 28 + mWidth * i;
+                        float centerX = cellLeft + mWidth / 2;
+                        float centerY = cellTop + mWidth / 2;
+                        float baseline = centerY - (number.ascent() + number.descent()) / 2;
+
+                        canvas.drawText(mData[i][j].value, centerX, baseline, number);
+                    }
+                }
+            }
         }
+        /*---*/
         Paint rectangular = new Paint();
         rectangular.setColor(Color.BLACK);
         rectangular.setStrokeWidth(1);
@@ -254,19 +362,68 @@ public class BroadView extends AppCompatImageView {
         }
         Paint line = new Paint();
         line.setColor(Color.BLACK);
-        line.setStrokeWidth(7);
+        line.setStrokeWidth(9);
         line.setStyle(Paint.Style.STROKE);
-        /*横线*/
+        line.setAntiAlias(true);  // 抗锯齿，避免边缘模糊
+        // 修复：计算线条偏移量（线条宽度的一半，避免边缘裁剪）
+        float lineOffset = line.getStrokeWidth() / 2;  // 5px（10px宽度的一半）
+
+        /*横线：包含顶部、中间、底部边框（共4条线）*/
+        for (int i = 0; i < 4; i++) {
+            float y = 28 - lineOffset + (mWidth * i * 3);  // 原y=26 → 增加偏移量，避免顶部裁剪
+            // 左右边界也偏移，避免两侧裁剪
+            canvas.drawLine(28 - lineOffset, y, 28 + (mWidth * 9) + lineOffset, y, line);
+        }
+
+        /*竖线：包含左侧、中间、右侧边框（共4条线）*/
+        for (int i = 0; i < 4; i++) {
+            float x = 28 - lineOffset + (mWidth * i * 3);  // 原x=28 → 增加偏移量，避免左侧裁剪
+            // 上下边界也偏移，避免顶部/底部裁剪
+            canvas.drawLine(x, 28 - lineOffset, x, 28 + (mWidth * 9) + lineOffset, line);
+        }
+
+        /*横线*//*
         for (int i = 1; i < 3; i++) {
             canvas.drawLine(26, 26 + (mWidth * i * 3), 27 + (mWidth * 9),
                     26 + (mWidth * i * 3), line);
         }
-        /*竖线*/
+        *//*竖线*//*
         for (int i = 1; i < 3; i++) {
             canvas.drawLine(28 + (mWidth * i * 3), 26, 28 + (mWidth * i * 3),
                     27 + (mWidth * 9), line);
+        }*/
+
+        /*
+        *//*横线：绘制3条水平线（包含顶部、中间、底部，共4条线形成3个区块）*//*
+        // 修改循环范围：i从0到3（原1到2），增加顶部和底部外边框
+        for (int i = 0; i < 4; i++) {
+            float y = 26 + (mWidth * i * 3);  // y坐标：i=0（顶部）、1、2、3（底部）
+            canvas.drawLine(26, y, 27 + (mWidth * 9), y, line);
         }
 
+        *//*竖线：绘制3条垂直线（包含左侧、中间、右侧，共4条线形成3个区块）*//*
+        // 修改循环范围：i从0到3（原1到2），增加左侧和右侧外边框
+        for (int i = 0; i < 4; i++) {
+            float x = 28 + (mWidth * i * 3);  // x坐标：i=0（左侧）、1、2、3（右侧）
+            canvas.drawLine(x, 26, x, 27 + (mWidth * 9), line);
+        }*/
+
+        /*绘制大棋盘外边框*/
+        Paint outerBorder = new Paint();
+        outerBorder.setColor(Color.WHITE);          // 白色边框
+        outerBorder.setStrokeWidth(2);              // 边框宽度（可调整）
+        outerBorder.setStyle(Paint.Style.STROKE);   // 描边模式
+        outerBorder.setAntiAlias(true);             // 抗锯齿
+
+        // 计算外边框矩形（基于现有棋盘边距和总宽度）
+        int borderMargin = 24; // 边框与棋盘的间距（比内部格子边距28小4，确保边框完全显示）
+        Rect outerRect = new Rect(
+                borderMargin,  // 左边界
+                borderMargin,  // 上边界
+                (int)(borderMargin + mWidth * 9),  // 右边界（9个格子总宽度）
+                (int)(borderMargin + mWidth * 9)   // 下边界（9个格子总高度，假设正方形）
+        );
+        canvas.drawRect(outerRect, outerBorder);    // 绘制外边框
     }
 
     @Override

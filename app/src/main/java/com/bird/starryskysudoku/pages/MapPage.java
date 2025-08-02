@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
@@ -306,10 +307,18 @@ public class MapPage extends AppCompatActivity {
     public void initShootingStar() {
         mBigShootingStar.startAnimation(AnimationUtils.loadAnimation(MapPage.this,
                 R.anim.shootingstar_big));
+        // 延迟2秒后启动小流星动画
+        /*new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                mSmallShootingStar.startAnimation(AnimationUtils.loadAnimation(MapPage.this,
+                        R.anim.shootingstar_small));
+            }
+        }, 2000);*/
         mSmallShootingStar.startAnimation(AnimationUtils.loadAnimation(MapPage.this,
                 R.anim.shootingstar_small));
         ObjectAnimator backgroundStars = ObjectAnimator.ofFloat(mBackgroundStars,
-                "alpha", 0.3f, 1f).setDuration(3000);
+                "alpha", 0.5f, 1f).setDuration(1500);
         backgroundStars.setRepeatCount(ObjectAnimator.INFINITE);
         backgroundStars.setRepeatMode(ObjectAnimator.REVERSE);
         backgroundStars.start();
