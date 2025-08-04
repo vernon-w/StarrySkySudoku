@@ -24,7 +24,6 @@ import java.util.List;
 
 public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.LinearViewHolder> {
     private List<MapData[]> mPassList;
-    private int mMaxNum = 8;
     private int mPosition;
     private int mLightStar;
     private Context mContext;
@@ -177,7 +176,7 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                     }
                 });
                 holder.mLines[i].setImageResource(R.drawable.ic_map_line_left_on);
-                if (i == 2 || i == 3) {
+                if (i == 2 | i == 3) {
                     holder.mLines[i].setRotation(90);
                 }
                 if (i == 3) {
@@ -205,7 +204,7 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                 holder.mNums[i].setTextColor(Color.parseColor("#E7E8E9"));
                 holder.mStars[i].setImageResource(R.drawable.ic_map_star_small_off);
                 holder.mLines[i].setImageResource(R.drawable.ic_map_line_left_off);
-                if (i == 2 || i == 3) {
+                if (i == 3) {
                     holder.mLines[i].setRotation(90);
                 }
             }
@@ -226,8 +225,8 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
     public int getPosition() {
         for (int i = 0; i < mPassList.size(); i++) {
             for (int j = 0; j < 4; j++) {
-                if (mPassList.get(i)[j].passStatus!= null &&
-                        mPassList.get(i)[j].passStatus.equals("待通关") ) {
+                if (mPassList.get(i)[j].passStatus != null &&
+                        mPassList.get(i)[j].passStatus.equals("待通关")) {
                     mPosition = mPassList.size() - i;
                 }
             }

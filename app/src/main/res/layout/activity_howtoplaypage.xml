@@ -185,7 +185,7 @@
 
                     <TextView
                         android:id="@+id/textview35"
-                        android:layout_width="wrap_content"
+                        android:layout_width="65dp"
                         android:layout_height="50dp"
                         android:background="@drawable/ic_htp_grid_bg2"
                         android:gravity="center"
@@ -242,7 +242,7 @@
 
                     <TextView
                         android:id="@+id/textview37"
-                        android:layout_width="wrap_content"
+                        android:layout_width="80dp"
                         android:layout_height="50dp"
                         android:background="@drawable/ic_htp_grid_bg2"
                         android:gravity="center"
@@ -292,7 +292,7 @@
 
                     <TextView
                         android:id="@+id/textview39"
-                        android:layout_width="100dp"
+                        android:layout_width="90dp"
                         android:layout_height="50dp"
                         android:background="@drawable/ic_htp_grid_bg2"
                         android:gravity="center"
@@ -349,8 +349,8 @@
 
                     <TextView
                         android:id="@+id/textview43"
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
+                        android:layout_width="70dp"
+                        android:layout_height="60dp"
                         android:background="@drawable/ic_htp_grid_bg2"
                         android:gravity="center"
                         android:text="@string/complete"

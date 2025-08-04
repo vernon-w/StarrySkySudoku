@@ -9,64 +9,62 @@
 
     <ImageView
         android:id="@+id/line_0"
-        android:layout_width="105dp"
-        android:layout_height="103dp"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
         android:layout_marginTop="596dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.738"
+        app:layout_constraintHorizontal_bias="0.58"
         app:srcCompat="@drawable/ic_map_line_left_off"/>
 
     <ImageView
         android:id="@+id/line_1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="105dp"
+        android:layout_height="103dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.254"
-        app:layout_constraintVertical_bias="0.804"
+        app:layout_constraintHorizontal_bias="0.28"
+        app:layout_constraintVertical_bias="0.894"
         app:srcCompat="@drawable/ic_map_line_left_off"/>
 
     <ImageView
         android:id="@+id/line_2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="159dp"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.527"
-        app:layout_constraintVertical_bias="0.52"
-        app:srcCompat="@drawable/ic_map_line_right_off"/>
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.79"
+        app:layout_constraintVertical_bias="0.0"
+        app:srcCompat="@drawable/ic_map_line_left_off"/>
 
     <ImageView
         android:id="@+id/line_3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="150dp"
-        android:layout_marginBottom="300dp"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.484"
+        app:layout_constraintHorizontal_bias="0.73"
+        app:layout_constraintVertical_bias="0.32"
         app:srcCompat="@drawable/ic_map_line_right_off"/>
 
     <ImageView
         android:id="@+id/line_4"
-        android:layout_width="105dp"
-        android:layout_height="103dp"
-        android:layout_marginBottom="100dp"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.738"
-        app:layout_constraintVertical_bias="0.65"
-        app:srcCompat="@drawable/ic_map_line_left_off"/>
+        app:layout_constraintHorizontal_bias="0.28"
+        app:layout_constraintVertical_bias="0.61"
+        app:srcCompat="@drawable/ic_map_line_right_off"/>
 
     <ImageView
         android:id="@+id/light_1"
@@ -77,7 +75,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintHorizontal_bias="0.487"
-        app:layout_constraintVertical_bias="0.945"
+        app:layout_constraintVertical_bias="1"
         app:srcCompat="@drawable/ic_map_star_small_light"/>
 
     <ImageView
@@ -88,8 +86,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintVertical_bias="0.648"
+        app:layout_constraintHorizontal_bias="0.1"
+        app:layout_constraintVertical_bias="0.748"
         app:srcCompat="@drawable/ic_map_star_small_light"/>
 
     <ImageView
@@ -100,8 +98,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.487"
-        app:layout_constraintVertical_bias="0.359"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintVertical_bias="0.459"
         app:srcCompat="@drawable/ic_map_star_small_light"/>
 
     <ImageView
@@ -112,8 +110,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintVertical_bias="0.036"
+        app:layout_constraintHorizontal_bias="0.93"
+        app:layout_constraintVertical_bias="0.17"
         app:srcCompat="@drawable/ic_map_star_small_light"/>
 
     <ImageView
@@ -126,7 +124,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintHorizontal_bias="0.487"
-        app:layout_constraintVertical_bias="0.946"
+        app:layout_constraintVertical_bias="1"
         app:srcCompat="@drawable/ic_map_star_small_off"/>
 
     <ImageView
@@ -137,8 +135,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintVertical_bias="0.648"
+        app:layout_constraintHorizontal_bias="0.1"
+        app:layout_constraintVertical_bias="0.748"
         app:srcCompat="@drawable/ic_map_star_small_off"/>
 
     <ImageView
@@ -149,21 +147,20 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.487"
-        app:layout_constraintVertical_bias="0.359"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintVertical_bias="0.459"
         app:srcCompat="@drawable/ic_map_star_small_off"/>
 
     <ImageView
         android:id="@+id/star_4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="480dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintVertical_bias="0.495"
+        app:layout_constraintHorizontal_bias="0.93"
+        app:layout_constraintVertical_bias="0.17"
         app:srcCompat="@drawable/ic_map_star_small_off"/>
 
     <TextView
@@ -173,7 +170,7 @@
         android:gravity="center"
         android:hint="00"
         android:textColor="#E7E8E9"
-        android:textSize="20sp"
+        android:textSize="15sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="@id/star_1"
         app:layout_constraintStart_toStartOf="@id/star_1"
@@ -186,7 +183,7 @@
         android:gravity="center"
         android:hint="00"
         android:textColor="#E7E8E9"
-        android:textSize="20sp"
+        android:textSize="15sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="@id/star_2"
         app:layout_constraintStart_toStartOf="@id/star_2"
@@ -199,7 +196,7 @@
         android:gravity="center"
         android:hint="00"
         android:textColor="#E7E8E9"
-        android:textSize="20sp"
+        android:textSize="15sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="@id/star_3"
         app:layout_constraintStart_toStartOf="@id/star_3"
@@ -212,7 +209,7 @@
         android:gravity="center"
         android:hint="00"
         android:textColor="#E7E8E9"
-        android:textSize="20sp"
+        android:textSize="15sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="@id/star_4"
         app:layout_constraintStart_toStartOf="@id/star_4"

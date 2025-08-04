@@ -4,10 +4,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
-import android.view.animation.AnimationUtils;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -39,7 +37,7 @@ public class GuidePage extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_guidepage);
 
-        mBroadView = findViewById(R.id.guide_broad);
+        /*mBroadView = findViewById(R.id.guide_broad);*/
         PlayMusic.getInstance().playBGM();
         mGuides[0] = findViewById(R.id.guide_1);
         mGuides[1] = findViewById(R.id.guide_2);
@@ -47,9 +45,9 @@ public class GuidePage extends AppCompatActivity {
         mGuides[3] = findViewById(R.id.guide_4);
         mGuides[4] = findViewById(R.id.guide_5);
         mFinalGuide = findViewById(R.id.guide_6);
-        mGuideText = findViewById(R.id.guide_text);
+       /* mGuideText = findViewById(R.id.guide_text);*/
         mFirstComeSharedPrefs = getSharedPreferences(SHARED_PREFERENCES_NAME, MODE_PRIVATE);
-        initBroad();
+        /*initBroad();*/
         initTouch();
     }
 
@@ -61,7 +59,7 @@ public class GuidePage extends AppCompatActivity {
         return super.onKeyDown(keyCode, event);
     }
 
-    public void initBroad() {
+    /*public void initBroad() {
         String databasePath = getDatabasePath(DATABASE_NAME).toString();
         mDatabase = SQLiteDatabase.openDatabase(databasePath, null,
                 SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING);
@@ -76,10 +74,10 @@ public class GuidePage extends AppCompatActivity {
         }
         mBroadView.initTagData(mTagData);
         mBroadView.invalidate();
-    }
+    }*/
 
     public void initTouch() {
-        mGuideText.startAnimation(AnimationUtils.loadAnimation(this, R.anim.guide_text));
+        /*mGuideText.startAnimation(AnimationUtils.loadAnimation(this, R.anim.guide_text));*/
         for (int i=0; i<5; i++) {
             final int I = i;
             mGuides[i].setOnClickListener(new View.OnClickListener() {

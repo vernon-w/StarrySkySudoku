@@ -78,6 +78,7 @@ public class PlayMusic {
     private void loadMusic(Context context) {
         mPlayBGM = MediaPlayer.create(context, mMusicMap.get(Music.BGM));
         mPlayBGM.setLooping(true);
+        mPlayBGM.setVolume(0.2f, 0.2f);
         mPlayBGM.setOnErrorListener(new MediaPlayer.OnErrorListener() {
             @Override
             public boolean onError(MediaPlayer mp, int what, int extra) {
@@ -155,6 +156,7 @@ public class PlayMusic {
         if (isOpened(AUDIO)) {
             MediaPlayer buttonTap = MediaPlayer.create(mContext, mMusicMap.get(Music.BUTTONTAP));
             buttonTap.start();
+            buttonTap.setVolume(0.4f, 0.4f);
             buttonTap.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                 @Override
                 public void onCompletion(MediaPlayer mp) {
