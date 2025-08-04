@@ -176,11 +176,9 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                     }
                 });
                 holder.mLines[i].setImageResource(R.drawable.ic_map_line_left_on);
-                if (i == 2 | i == 3) {
-                    holder.mLines[i].setRotation(90);
-                }
                 if (i == 3) {
-                    holder.mLines[4].setImageResource(R.drawable.ic_map_line_left_on);
+                    holder.mLines[3].setImageResource(R.drawable.ic_map_line_right_on);
+                    holder.mLines[4].setImageResource(R.drawable.ic_map_line_right_on);
                 }
             } else if (item[i].passStatus != null && item[i].passStatus.equals("待通关")) {
                 holder.mLights[i].setVisibility(View.VISIBLE);
@@ -205,8 +203,12 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                 holder.mStars[i].setImageResource(R.drawable.ic_map_star_small_off);
                 holder.mLines[i].setImageResource(R.drawable.ic_map_line_left_off);
                 if (i == 3) {
-                    holder.mLines[i].setRotation(90);
+                    holder.mLines[3].setImageResource(R.drawable.ic_map_line_right_off);
+                    holder.mLines[4].setImageResource(R.drawable.ic_map_line_right_off);
                 }
+            }
+            if (holder.mNums[i].getText().toString().equals("1")) {
+                holder.mLines[0].setVisibility(View.GONE);
             }
         }
 

@@ -199,7 +199,7 @@ public class MapPage extends AppCompatActivity {
         mRecyclerView.setLayoutManager(new LinearLayoutManager(MapPage.this));
         mRecyclerView.setAdapter(mAdapter);
         mRecyclerView.scrollToPosition(mAdapter.getPosition());
-        mRecyclerView.smoothScrollBy(0, 70);
+        mRecyclerView.smoothScrollBy(0, 150);
         mAdapter.setOpenListener(new PassListAdapter.OpenPlayPage() {
             @Override
             public void onOpen(String num) {
