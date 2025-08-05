@@ -187,6 +187,9 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                 animator.setRepeatCount(ObjectAnimator.INFINITE);
                 animator.setRepeatMode(ValueAnimator.REVERSE);
                 animator.start();
+                if (i==0) {
+                    holder.mLines[0].setImageResource(R.drawable.ic_map_line_left_on);
+                }
 
                 holder.mStars[i].setOnClickListener(new View.OnClickListener() {
                     @Override

@@ -334,6 +334,12 @@ public class MapPage extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         PlayMusic.getInstance().playBGM();
+        Intent intent = getIntent();
+        String retryNum = intent.getStringExtra("retry_num");
+        if (retryNum != null) {
+            mRecyclerView.scrollToPosition(Integer.valueOf(retryNum));
+            openPassCheck(retryNum);
+        }
     }
 
     @Override
@@ -342,4 +348,11 @@ public class MapPage extends AppCompatActivity {
         MyDialogManager.getInstance().hide(mDialog);
         MyDialogManager.getInstance().hide(mCheckPassDialog);
     }
+
+//    public int getRollingPosition(String num) {
+//        int position = Integer.valueOf(num);
+//        if (position>=1 && position<=4) {
+//            return 9;
+//        }
+//    }
 }

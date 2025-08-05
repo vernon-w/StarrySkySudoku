@@ -8,4 +8,5 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="map_pass">#FFF9D92F</color>
+    <color name="red">#F20707</color>
 </resources>

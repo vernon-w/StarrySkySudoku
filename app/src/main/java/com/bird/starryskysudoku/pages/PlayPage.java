@@ -63,6 +63,7 @@ public class PlayPage extends AppCompatActivity {
     TextView[] mNumbers = new TextView[9];
     TextView mRemainingMins;
     TextView mRemainingSecs;
+    TextView mColon;
     TextView mPlayNum;
     BroadView mBroadView;
     SharedPreferences mMusicSetSharedPrefs;
@@ -72,7 +73,7 @@ public class PlayPage extends AppCompatActivity {
     TagData[][] mTagData = new TagData[9][9];
     ProgressBar mTimeProgressBar;
     CountDownTimer mRemainingTimes;
-    Long mRemainingTime = Long.valueOf(600000);/*10min*/
+    Long mRemainingTime = Long.valueOf(6000);/*10min*/
     int mX, mY, mBlock;
     Runnable mShowWinning;
     Runnable mShowLosing;
@@ -95,6 +96,7 @@ public class PlayPage extends AppCompatActivity {
         mTimeProgressBar = findViewById(R.id.play_time_progressbar);
         mRemainingMins = findViewById(R.id.play_time_min);
         mRemainingSecs = findViewById(R.id.play_time_sec);
+        mColon = findViewById(R.id.textview74);
         /*棋盘和输入盘*/
         mBroadView = findViewById(R.id.play_broad);
         mNumbers[0] = findViewById(R.id.play_1);
@@ -637,8 +639,21 @@ public class PlayPage extends AppCompatActivity {
                         int min = seconds / 60;
                         int sec = seconds % 60;
                         mTimeProgressBar.setProgress(seconds);
+                        /*if (min == 0 && sec <= 10) {
+                            PlayMusic.getInstance().playTimesUp();
+                        }*/
+
                         if (min == 0 && sec <= 10) {
                             PlayMusic.getInstance().playTimesUp();
+                            // 设置最后10秒字体为红色
+                            mRemainingMins.setTextColor(getResources().getColor(R.color.red));
+                            mRemainingSecs.setTextColor(getResources().getColor(R.color.red));
+                            mColon.setTextColor(getResources().getColor(R.color.red));
+                        } else {
+                            // 恢复默认字体颜色
+                            mRemainingMins.setTextColor(getResources().getColor(R.color.white));
+                            mRemainingSecs.setTextColor(getResources().getColor(R.color.white));
+                            mColon.setTextColor(getResources().getColor(R.color.white));
                         }
                         mRemainingMins.setText(String.format("%02d", min));
                         mRemainingSecs.setText(String.format("%02d", sec));
@@ -671,7 +686,8 @@ public class PlayPage extends AppCompatActivity {
             public void onClick(View v) {
                 PlayMusic.getInstance().playButtonTap();
                 MyDialogManager.getInstance().hide(mDialog);
-                startActivity(new Intent(PlayPage.this, MapPage.class));
+                startActivity(new Intent(PlayPage.this, MapPage.class)
+                        .putExtra("roll", mNum));
                 overridePendingTransition(R.anim.playpage_show, R.anim.playpage_hide);
                 finish();
             }
@@ -740,8 +756,8 @@ public class PlayPage extends AppCompatActivity {
             public void onClick(View v) {
                 PlayMusic.getInstance().playButtonTap();
                 finish();
-                startActivity(new Intent(PlayPage.this, PlayPage.class).
-                        putExtra("num", mNum));
+                startActivity(new Intent(PlayPage.this, MapPage.class).
+                        putExtra("retry_num", mNum));
                 overridePendingTransition(R.anim.playpage_show, R.anim.playpage_hide);
             }
         });
@@ -786,8 +802,20 @@ public class PlayPage extends AppCompatActivity {
                 mTimeProgressBar.setProgress(seconds);
                 mRemainingMins.setText(String.format("%02d", min));
                 mRemainingSecs.setText(String.format("%02d", sec));
+                /*if (min == 0 && sec <= 10) {
+                    PlayMusic.getInstance().playTimesUp();
+                }*/
                 if (min == 0 && sec <= 10) {
                     PlayMusic.getInstance().playTimesUp();
+                    // 设置最后10秒字体为红色
+                    mRemainingMins.setTextColor(getResources().getColor(R.color.red));
+                    mRemainingSecs.setTextColor(getResources().getColor(R.color.red));
+                    mColon.setTextColor(getResources().getColor(R.color.red));
+                } else {
+                    // 恢复默认字体颜色
+                    mRemainingMins.setTextColor(getResources().getColor(R.color.white));
+                    mRemainingSecs.setTextColor(getResources().getColor(R.color.white));
+                    mColon.setTextColor(getResources().getColor(R.color.white));
                 }
                 mRemainingTime = millisUntilFinished;
             }

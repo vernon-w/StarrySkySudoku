@@ -22,10 +22,10 @@
       <SelectionState runConfigName="SplashPage (1)">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="SplashPage (4)">
+      <SelectionState runConfigName="SplashPage">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="SplashPage">
+      <SelectionState runConfigName="MapPage">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>
