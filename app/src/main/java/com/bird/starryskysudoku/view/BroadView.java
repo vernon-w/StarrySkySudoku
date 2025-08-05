@@ -314,7 +314,8 @@ public class BroadView extends AppCompatImageView {
                 }
             }
         } else {
-            number.setTextSize(mTextSize);
+            number.setTextSize(80);
+            number.setTypeface(Typeface.DEFAULT_BOLD);
             for (int i = 0; i < 9; i++) {
                 for (int j = 0; j < 9; j++) {
                     if (i == mLine) {
@@ -332,7 +333,7 @@ public class BroadView extends AppCompatImageView {
                         canvas.drawText(mData[i][j].value, centerX, baseline, number);
                     } else {
                         number.setColor(Color.BLACK);
-                        number.setTextSize(48);
+                        number.setTextSize(80);
                         number.setAlpha(255);
 
                         // 计算格子中心和基线（与普通状态逻辑一致）

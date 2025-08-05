@@ -52,7 +52,7 @@ public class MapDao {
     }
 
     /*当前关卡通过次数*/
-    @SuppressLint("Range")
+    /*@SuppressLint("Range")
     public String getPassTime(SQLiteDatabase database, String num) {
         String passTime = null;
         Cursor cursor = database.rawQuery("SELECT * FROM map WHERE pass_num=" + num, null);
@@ -62,6 +62,18 @@ public class MapDao {
         }
         cursor.close();
         return passTime;
+    }*/
+
+    @SuppressLint("Range")
+    public String getPassTimes(SQLiteDatabase database, String passNum) {
+        // 查询指定关卡的游玩次数
+        Cursor cursor = database.rawQuery("SELECT play_time FROM map WHERE pass_num = ?", new String[]{passNum});
+        String playTimes = "0";
+        if (cursor.moveToFirst()) {
+            playTimes = cursor.getString(cursor.getColumnIndex("play_time"));
+        }
+        cursor.close();
+        return playTimes;
     }
 
     /*更新通过次数*/

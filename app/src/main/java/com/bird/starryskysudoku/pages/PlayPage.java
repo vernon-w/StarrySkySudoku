@@ -73,7 +73,7 @@ public class PlayPage extends AppCompatActivity {
     TagData[][] mTagData = new TagData[9][9];
     ProgressBar mTimeProgressBar;
     CountDownTimer mRemainingTimes;
-    Long mRemainingTime = Long.valueOf(6000);/*10min*/
+    Long mRemainingTime = Long.valueOf(600000);/*10min*/
     int mX, mY, mBlock;
     Runnable mShowWinning;
     Runnable mShowLosing;
@@ -464,13 +464,13 @@ public class PlayPage extends AppCompatActivity {
                             for (int i = 8; i >= 0; i--) {
                                 mWinning[i] = new AnimatorSet();
                                 mWinning[i].playTogether(ObjectAnimator.ofInt(mBroadView,
-                                                "TextSize", 48, 60, 48)
+                                                "TextSize", 80, 100, 80)
                                         , ObjectAnimator.ofInt(mBroadView, "TextAlpha",
                                                 255, 0, 255)
                                         , ObjectAnimator.ofInt(mBroadView, "Line", i, i)
                                 );
                                 mWinning[i].setInterpolator(new LinearInterpolator());
-                                mWinning[i].setDuration(200).setStartDelay((8 - i) * 200);
+                                mWinning[i].setDuration(500).setStartDelay((8 - i) * 200);
                                 mWinning[i].start();
                             }
                             mShowWinning = new Runnable() {

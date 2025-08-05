@@ -116,11 +116,13 @@ public class MapPage extends AppCompatActivity {
         Log.d(TAG, "initMapData Success!");
         if (mNextNum != null) {
             mDelayTime = 1050;
+            mRecyclerView.scrollToPosition(getRollingPosition(mNextNum));
             openPassCheck(mNextNum);
         }
         if (mLoseNum != null) {
             mDelayTime = 500;
-            openPassCheck(mLoseNum);
+            mRecyclerView.scrollToPosition(getRollingPosition(mLoseNum));
+            openRetryCheck(mLoseNum);
         }
     }
 
@@ -190,6 +192,45 @@ public class MapPage extends AppCompatActivity {
                     MyDialogManager.getInstance().show(mCheckPassDialog);
                 }
             }, mDelayTime);
+        }
+    }
+
+    // 已通关关卡的重试逻辑处理
+    public void openRetryCheck(String checkNum) {
+        mNextStatus = new MapDao().getPassStatus(mDatabase, checkNum);
+        // 仅处理"已通关"状态的关卡
+        if (mNextStatus != null && mNextStatus.equals("已通关")) {
+            mCheckPassDialog = MyDialogManager.getInstance().initView(this, R.layout.dialog_passcheck);
+            TextView mPassNum = mCheckPassDialog.findViewById(R.id.passcheck_num);
+            TextView mPassTimes = mCheckPassDialog.findViewById(R.id.passcheck_passtimes);
+            ImageView mPassStar = mCheckPassDialog.findViewById(R.id.passcheck_star);
+
+            // 设置已通关关卡数据（从数据库获取真实游玩次数）
+            mPassStar.setImageResource(R.drawable.ic_pop_star_bg); // 可替换为已通关专属星星图标
+            mPassNum.setText(checkNum);
+            mPassTimes.setText(new MapDao().getPassTimes(mDatabase, checkNum)); // 动态获取游玩次数
+
+            /*关闭对话框*/
+            mCheckPassDialog.findViewById(R.id.passcheck_close).setOnClickListener(v -> {
+                PlayMusic.getInstance().playButtonTap();
+                new Handler().postDelayed(() -> MyDialogManager.getInstance().hide(mCheckPassDialog), 200);
+            });
+
+            /*开始游玩（复用待通关关卡的跳转逻辑）*/
+            mCheckPassDialog.findViewById(R.id.passcheck_start).setOnClickListener(v -> {
+                PlayMusic.getInstance().playButtonTap();
+                new Handler().postDelayed(() -> {
+                    Intent intent = new Intent(MapPage.this, PlayPage.class);
+                    intent.putExtra("num", checkNum); // 传递当前关卡编号
+                    startActivity(intent);
+                    overridePendingTransition(R.anim.playpage_show, R.anim.playpage_hide);
+                    finish();
+                    MyDialogManager.getInstance().hide(mCheckPassDialog);
+                }, 165);
+            });
+
+            /*延迟打开对话框（保持与待通关关卡一致的动画节奏）*/
+            new Handler().postDelayed(() -> MyDialogManager.getInstance().show(mCheckPassDialog), mDelayTime);
         }
     }
 
@@ -336,10 +377,33 @@ public class MapPage extends AppCompatActivity {
         PlayMusic.getInstance().playBGM();
         Intent intent = getIntent();
         String retryNum = intent.getStringExtra("retry_num");
-        if (retryNum != null) {
-            mRecyclerView.scrollToPosition(Integer.valueOf(retryNum));
-            openPassCheck(retryNum);
+        mNextNum = getIntent().getStringExtra("next");
+        mLoseNum = getIntent().getStringExtra("lose");
+        if (mNextNum != null) {
+            mDelayTime = 1050;
+            mRecyclerView.scrollToPosition(getRollingPosition(mNextNum));
+            openPassCheck(mNextNum);
         }
+        if (mLoseNum != null) {
+            mDelayTime = 500;
+            mRecyclerView.scrollToPosition(getRollingPosition(mLoseNum));
+            openRetryCheck(mLoseNum);
+        }
+        String retryStatus = new MapDao().getPassStatus(mDatabase, retryNum);
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (retryNum != null) {
+                    mRecyclerView.scrollToPosition(getRollingPosition(retryNum));
+                    if (retryStatus!= null && retryStatus.equals("待通关")) {
+                        openPassCheck(retryNum);
+                    } else if (retryStatus!= null && retryStatus.equals("已通关")) {
+                        openRetryCheck(retryNum);
+                    }
+                }
+            }
+        }, 1000);
+
     }
 
     @Override
@@ -349,10 +413,17 @@ public class MapPage extends AppCompatActivity {
         MyDialogManager.getInstance().hide(mCheckPassDialog);
     }
 
-//    public int getRollingPosition(String num) {
-//        int position = Integer.valueOf(num);
-//        if (position>=1 && position<=4) {
-//            return 9;
-//        }
-//    }
+    public int getRollingPosition(String num) {
+        int position;
+        try {
+            position = Integer.parseInt(num);
+        } catch (NumberFormatException e) {
+            // 处理无效数字格式，返回默认值1
+            return 1;
+        }
+        // 通过数学计算替代冗长的if-else判断
+        int n = (position - 1) / 4;
+        // 仅在有效范围内(1-36)应用计算结果，否则返回1
+        return (n >= 0 && n <= 8) ? (10 - n) : 1;
+    }
 }
