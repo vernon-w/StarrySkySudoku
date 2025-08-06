@@ -234,11 +234,13 @@ public class MapPage extends AppCompatActivity {
             mCheckPassDialog.findViewById(R.id.passcheck_start).setOnClickListener(v -> {
                 PlayMusic.getInstance().playButtonTap();
                 new Handler().postDelayed(() -> {
+                    getIntent().removeExtra("next");
+                    getIntent().removeExtra("lose");
                     Intent intent = new Intent(MapPage.this, PlayPage.class);
                     intent.putExtra("num", checkNum); // 传递当前关卡编号
                     startActivity(intent);
                     overridePendingTransition(R.anim.playpage_show, R.anim.playpage_hide);
-                    finish();
+                    /*finish();*/
                     MyDialogManager.getInstance().hide(mCheckPassDialog);
                 }, 165);
             });
@@ -398,7 +400,8 @@ public class MapPage extends AppCompatActivity {
         mNextNum = getIntent().getStringExtra("next");
         /*失败后点击对话框关闭按钮，跳转到MapPage然后自动弹出失败关卡的对话框方便重试*/
         mLoseNum = getIntent().getStringExtra("lose");
-
+        getIntent().removeExtra("next");
+        getIntent().removeExtra("lose");
         if (mNextNum != null) {
             mDelayTime = 1050;
             String nextStatus = new MapDao().getPassStatus(mDatabase, mNextNum);
