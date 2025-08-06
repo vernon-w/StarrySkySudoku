@@ -73,7 +73,7 @@ public class PlayPage extends AppCompatActivity {
     TagData[][] mTagData = new TagData[9][9];
     ProgressBar mTimeProgressBar;
     CountDownTimer mRemainingTimes;
-    Long mRemainingTime = Long.valueOf(6000);/*10min*/
+    Long mRemainingTime = Long.valueOf(600000);/*10min*/
     int mX, mY, mBlock;
     Runnable mShowWinning;
     Runnable mShowLosing;
