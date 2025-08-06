@@ -176,9 +176,12 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                     }
                 });
                 holder.mLines[i].setImageResource(R.drawable.ic_map_line_left_on);
+                if (i == 2) {
+                    holder.mLines[i].setImageResource(R.drawable.ic_map_line_right_on);
+                }
                 if (i == 3) {
-                    holder.mLines[3].setImageResource(R.drawable.ic_map_line_right_on);
-                    holder.mLines[4].setImageResource(R.drawable.ic_map_line_right_on);
+                    holder.mLines[i].setImageResource(R.drawable.ic_map_line_right_on);
+                    holder.mLines[4].setImageResource(R.drawable.ic_map_line_left_on);
                 }
             } else if (item[i].passStatus != null && item[i].passStatus.equals("待通关")) {
                 holder.mLights[i].setVisibility(View.VISIBLE);
@@ -187,7 +190,14 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                 animator.setRepeatCount(ObjectAnimator.INFINITE);
                 animator.setRepeatMode(ValueAnimator.REVERSE);
                 animator.start();
-                if (i==0) {
+                holder.mLines[i].setImageResource(R.drawable.ic_map_line_left_on);
+                if (i == 2) {
+                    holder.mLines[i].setImageResource(R.drawable.ic_map_line_right_on);
+                }
+                if (i == 3) {
+                    holder.mLines[i].setImageResource(R.drawable.ic_map_line_right_on);
+                }
+                if (i == 0) {
                     holder.mLines[0].setImageResource(R.drawable.ic_map_line_left_on);
                 }
 
@@ -205,9 +215,8 @@ public class PassListAdapter extends RecyclerView.Adapter<PassListAdapter.Linear
                 holder.mNums[i].setTextColor(Color.parseColor("#E7E8E9"));
                 holder.mStars[i].setImageResource(R.drawable.ic_map_star_small_off);
                 holder.mLines[i].setImageResource(R.drawable.ic_map_line_left_off);
-                if (i == 3) {
-                    holder.mLines[3].setImageResource(R.drawable.ic_map_line_right_off);
-                    holder.mLines[4].setImageResource(R.drawable.ic_map_line_right_off);
+                if (i == 2 | i == 3) {
+                    holder.mLines[i].setImageResource(R.drawable.ic_map_line_right_off);
                 }
             }
             if (holder.mNums[i].getText().toString().equals("1")) {

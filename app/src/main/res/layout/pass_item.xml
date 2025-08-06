@@ -31,7 +31,7 @@
         app:srcCompat="@drawable/ic_map_line_left_off"/>
 
     <ImageView
-        android:id="@+id/line_2"
+        android:id="@+id/line_4"
         android:layout_width="110dp"
         android:layout_height="110dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -55,7 +55,7 @@
         app:srcCompat="@drawable/ic_map_line_right_off"/>
 
     <ImageView
-        android:id="@+id/line_4"
+        android:id="@+id/line_2"
         android:layout_width="110dp"
         android:layout_height="110dp"
         app:layout_constraintBottom_toBottomOf="parent"

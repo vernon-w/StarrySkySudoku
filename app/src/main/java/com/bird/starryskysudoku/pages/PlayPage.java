@@ -73,7 +73,7 @@ public class PlayPage extends AppCompatActivity {
     TagData[][] mTagData = new TagData[9][9];
     ProgressBar mTimeProgressBar;
     CountDownTimer mRemainingTimes;
-    Long mRemainingTime = Long.valueOf(600000);/*10min*/
+    Long mRemainingTime = Long.valueOf(6000);/*10min*/
     int mX, mY, mBlock;
     Runnable mShowWinning;
     Runnable mShowLosing;
@@ -680,6 +680,7 @@ public class PlayPage extends AppCompatActivity {
                 overridePendingTransition(R.anim.playpage_show, R.anim.playpage_hide);
             }
         });
+
         /*返回地图*/
         mDialog.findViewById(R.id.pause_back).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -693,6 +694,7 @@ public class PlayPage extends AppCompatActivity {
             }
         });
 
+        /*音乐按键*/
         ImageView musicButton = mDialog.findViewById(R.id.pause_music);
         if (mMusicIsOpened) {
             musicButton.setImageResource(R.drawable.ic_pop_music_on);
@@ -717,6 +719,7 @@ public class PlayPage extends AppCompatActivity {
             }
         });
 
+        /*音效按键*/
         ImageView audioButton = mDialog.findViewById(R.id.pause_audio);
         if (mAudioIsOpened) {
             audioButton.setImageResource(R.drawable.ic_pop_audio_on);
@@ -739,8 +742,10 @@ public class PlayPage extends AppCompatActivity {
             }
         });
 
+        /*游玩失败时弹出失败对话框相关逻辑*/
         mLosingDialog = MyDialogManager.getInstance().initView(this, R.layout.dialog_lose);
         mLosingDialog.setCanceledOnTouchOutside(false);
+        /*“取消”按键*/
         mLosingDialog.findViewById(R.id.lose_close).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -751,19 +756,21 @@ public class PlayPage extends AppCompatActivity {
                 finish();
             }
         });
+        /*“重试”按键*/
         mLosingDialog.findViewById(R.id.lose_retry).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 PlayMusic.getInstance().playButtonTap();
                 finish();
-                startActivity(new Intent(PlayPage.this, MapPage.class).
-                        putExtra("retry_num", mNum));
+                startActivity(new Intent(PlayPage.this, PlayPage.class).
+                        putExtra("num", mNum));
                 overridePendingTransition(R.anim.playpage_show, R.anim.playpage_hide);
             }
         });
-
+        /*游玩胜利时弹出胜利对话框相关逻辑*/
         mWinningDialog = MyDialogManager.getInstance().initView(this, R.layout.dialog_win);
         mWinningDialog.setCanceledOnTouchOutside(false);
+        /*“取消”按键*/
         mWinningDialog.findViewById(R.id.win_close).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -774,6 +781,7 @@ public class PlayPage extends AppCompatActivity {
                 finish();
             }
         });
+        /*“下一关”按键*/
         mWinningDialog.findViewById(R.id.win_next).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

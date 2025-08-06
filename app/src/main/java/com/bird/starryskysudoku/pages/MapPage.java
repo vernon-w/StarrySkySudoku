@@ -114,15 +114,29 @@ public class MapPage extends AppCompatActivity {
         mDatabase = SQLiteDatabase.openDatabase(mDatabasePath, null,
                 SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING);
         Log.d(TAG, "initMapData Success!");
+        String rollTo = getIntent().getStringExtra("roll");
+        if (rollTo != null) {
+            mRecyclerView.scrollToPosition(getRollingPosition(rollTo));
+        }
         if (mNextNum != null) {
             mDelayTime = 1050;
+            String nextStatus = new MapDao().getPassStatus(mDatabase, mNextNum);
             mRecyclerView.scrollToPosition(getRollingPosition(mNextNum));
-            openPassCheck(mNextNum);
+            if (nextStatus!= null && nextStatus.equals("待通关")) {
+                openPassCheck(mNextNum);
+            } else if (nextStatus!= null && nextStatus.equals("已通关")){
+                openRetryCheck(mNextNum);
+            }
         }
         if (mLoseNum != null) {
             mDelayTime = 500;
+            String loseStatus = new MapDao().getPassStatus(mDatabase, mLoseNum);
             mRecyclerView.scrollToPosition(getRollingPosition(mLoseNum));
-            openRetryCheck(mLoseNum);
+            if (loseStatus!= null && loseStatus.equals("待通关")) {
+                openPassCheck(mLoseNum);
+            } else if (loseStatus!= null && loseStatus.equals("已通关")){
+                openRetryCheck(mLoseNum);
+            }
         }
     }
 
@@ -375,21 +389,37 @@ public class MapPage extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         PlayMusic.getInstance().playBGM();
-        Intent intent = getIntent();
-        String retryNum = intent.getStringExtra("retry_num");
+        String rollTo = getIntent().getStringExtra("roll");
+        if (rollTo != null) {
+            mRecyclerView.scrollToPosition(getRollingPosition(rollTo));
+        }
+        /*String retryNum = intent.getStringExtra("retry_num");*/
+        /*成功后点击对话框关闭按钮，跳转到MapPage然后自动弹出下一关卡的对话框方便游玩下一关*/
         mNextNum = getIntent().getStringExtra("next");
+        /*失败后点击对话框关闭按钮，跳转到MapPage然后自动弹出失败关卡的对话框方便重试*/
         mLoseNum = getIntent().getStringExtra("lose");
+
         if (mNextNum != null) {
             mDelayTime = 1050;
+            String nextStatus = new MapDao().getPassStatus(mDatabase, mNextNum);
             mRecyclerView.scrollToPosition(getRollingPosition(mNextNum));
-            openPassCheck(mNextNum);
+            if (nextStatus!= null && nextStatus.equals("待通关")) {
+                openPassCheck(mNextNum);
+            } else if (nextStatus!= null && nextStatus.equals("已通关")){
+                openRetryCheck(mNextNum);
+            }
         }
         if (mLoseNum != null) {
             mDelayTime = 500;
+            String loseStatus = new MapDao().getPassStatus(mDatabase, mLoseNum);
             mRecyclerView.scrollToPosition(getRollingPosition(mLoseNum));
-            openRetryCheck(mLoseNum);
+            if (loseStatus!= null && loseStatus.equals("待通关")) {
+                openPassCheck(mLoseNum);
+            } else if (loseStatus!= null && loseStatus.equals("已通关")){
+                openRetryCheck(mLoseNum);
+            }
         }
-        String retryStatus = new MapDao().getPassStatus(mDatabase, retryNum);
+        /*String retryStatus = new MapDao().getPassStatus(mDatabase, retryNum);
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -402,7 +432,7 @@ public class MapPage extends AppCompatActivity {
                     }
                 }
             }
-        }, 1000);
+        }, 1000);*/
 
     }
 

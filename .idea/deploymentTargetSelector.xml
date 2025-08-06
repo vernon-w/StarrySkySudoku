@@ -18,6 +18,14 @@
       </SelectionState>
       <SelectionState runConfigName="SplashPage (3)">
         <option name="selectionMode" value="DROPDOWN" />
+        <DropdownSelection timestamp="2025-08-06T01:37:33.008055183Z">
+          <Target type="DEFAULT_BOOT">
+            <handle>
+              <DeviceId pluginId="LocalEmulator" identifier="path=/root/.android/avd/Nexus_5X.avd" />
+            </handle>
+          </Target>
+        </DropdownSelection>
+        <DialogSelection />
       </SelectionState>
       <SelectionState runConfigName="SplashPage (1)">
         <option name="selectionMode" value="DROPDOWN" />
